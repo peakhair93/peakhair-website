@@ -1049,7 +1049,7 @@ document.querySelectorAll('.filters button').forEach(b=>{
 .peak-gallery-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 24px}
 .peak-gallery-controls button{font:600 13px var(--font-body);color:var(--forest);background:var(--paper);border:1px solid var(--sage);border-radius:30px;padding:11px 20px;min-height:44px;cursor:pointer}
 .peak-gallery-controls p{font-size:12px;color:var(--sage);margin:0}
-.peak-result-row:hover .peak-result-track,.peak-result-row:focus-within .peak-result-track,.peak-gallery-paused .peak-result-track,.peak-gallery-away .peak-result-track{animation-play-state:paused}
+.peak-gallery-paused .peak-result-track,.peak-gallery-away .peak-result-track{animation-play-state:paused}
 @keyframes peak-results-loop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){#carousel.peak-moving-gallery{gap:18px}#carousel.peak-moving-gallery .ba-card{width:285px;flex-basis:285px}.peak-result-group{gap:16px;padding-right:16px}}
 @media(prefers-reduced-motion:reduce){.peak-result-track{animation:none!important;transform:none!important}.peak-result-group[aria-hidden=true]{display:none}}
@@ -1069,7 +1069,7 @@ document.querySelectorAll('.filters button').forEach(b=>{
   pause.setAttribute('aria-pressed','false');
   pause.textContent='Pause photo movement';
   var hint=document.createElement('p');
-  hint.textContent='Hover to pause · swipe to explore · individual results vary';
+  hint.textContent='Continuously moving patient photos · use Pause to stop · individual results vary';
   controls.append(pause,hint);
   gallery.before(controls);
   var midpoint=Math.ceil(cards.length/2);
@@ -1107,8 +1107,8 @@ document.querySelectorAll('.filters button').forEach(b=>{
     pause.disabled=reduced.matches;
   }
   pause.addEventListener('click',function(){paused=!paused;sync()});
-  gallery.addEventListener('pointerdown',function(event){if(event.pointerType==='touch'){paused=true;sync()}},{passive:true});
-  gallery.addEventListener('wheel',function(){paused=true;sync()},{passive:true});
+  // Continuous marquee: hovering, touching and scrolling do not pause playback.
+  // The explicit pause control and reduced-motion preference remain available.
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync()},{threshold:.01}).observe(gallery);
   }else{visible=true}
