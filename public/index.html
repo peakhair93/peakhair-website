@@ -1035,5 +1035,87 @@ document.querySelectorAll('.filters button').forEach(b=>{
   v.play().catch(()=>{document.addEventListener('touchstart',()=>v.play(),{once:true})});
 })();
 </script>
+<!-- Original patient comparisons: two continuous rows, with motion controls. -->
+<style>
+#carousel.peak-moving-gallery{display:flex;flex-direction:column;gap:24px;overflow:hidden;padding:0 0 8px;scroll-behavior:auto}
+.peak-result-row{overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y;max-width:100%}
+.peak-result-row::-webkit-scrollbar{display:none}
+.peak-result-track{display:flex;width:max-content;animation:peak-results-loop 100s linear infinite;will-change:transform}
+.peak-result-row:nth-child(2) .peak-result-track{animation-direction:reverse;animation-duration:110s}
+.peak-result-group{display:flex;gap:22px;padding-right:22px;flex-shrink:0;align-items:flex-start}
+#carousel.peak-moving-gallery .ba-card{width:350px;flex:0 0 350px;scroll-snap-align:none}
+#carousel.peak-moving-gallery .ba-card:hover{transform:none}
+#carousel.peak-moving-gallery .pair img{object-fit:contain;height:auto;aspect-ratio:4/3}
+.peak-gallery-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 24px}
+.peak-gallery-controls button{font:600 13px var(--font-body);color:var(--forest);background:var(--paper);border:1px solid var(--sage);border-radius:30px;padding:11px 20px;min-height:44px;cursor:pointer}
+.peak-gallery-controls p{font-size:12px;color:var(--sage);margin:0}
+.peak-result-row:hover .peak-result-track,.peak-result-row:focus-within .peak-result-track,.peak-gallery-paused .peak-result-track,.peak-gallery-away .peak-result-track{animation-play-state:paused}
+@keyframes peak-results-loop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){#carousel.peak-moving-gallery{gap:18px}#carousel.peak-moving-gallery .ba-card{width:285px;flex-basis:285px}.peak-result-group{gap:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){.peak-result-track{animation:none!important;transform:none!important}.peak-result-group[aria-hidden=true]{display:none}}
+</style>
+<script>
+(function(){
+  'use strict';
+  var gallery=document.getElementById('carousel');
+  if(!gallery||gallery.classList.contains('peak-moving-gallery'))return;
+  var cards=Array.from(gallery.children).filter(function(card){return card.classList.contains('ba-card')});
+  if(cards.length<2)return;
+  var controls=document.createElement('div');
+  controls.className='peak-gallery-controls';
+  var pause=document.createElement('button');
+  pause.type='button';
+  pause.setAttribute('aria-controls','carousel');
+  pause.setAttribute('aria-pressed','false');
+  pause.textContent='Pause photo movement';
+  var hint=document.createElement('p');
+  hint.textContent='Hover to pause · swipe to explore · individual results vary';
+  controls.append(pause,hint);
+  gallery.before(controls);
+  var midpoint=Math.ceil(cards.length/2);
+  [cards.slice(0,midpoint),cards.slice(midpoint)].forEach(function(items,index){
+    var row=document.createElement('div');
+    row.className='peak-result-row';
+    row.tabIndex=0;
+    row.setAttribute('role','region');
+    row.setAttribute('aria-label','Before and after patient photos, row '+(index+1)+'. Focus pauses motion; swipe to explore.');
+    var track=document.createElement('div');
+    track.className='peak-result-track';
+    var group=document.createElement('div');
+    group.className='peak-result-group';
+    items.forEach(function(card){
+      card.querySelectorAll('img').forEach(function(img){img.loading='eager';img.decoding='async'});
+      group.appendChild(card);
+    });
+    var copy=group.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    copy.setAttribute('inert','');
+    copy.querySelectorAll('[id]').forEach(function(el){el.removeAttribute('id')});
+    track.append(group,copy);
+    row.appendChild(track);
+    gallery.appendChild(row);
+  });
+  gallery.classList.add('peak-moving-gallery');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var paused=false;
+  var visible=false;
+  function sync(){
+    gallery.classList.toggle('peak-gallery-paused',paused||reduced.matches);
+    gallery.classList.toggle('peak-gallery-away',!visible||document.hidden);
+    pause.textContent=reduced.matches?'Reduced motion enabled':paused?'Resume photo movement':'Pause photo movement';
+    pause.setAttribute('aria-pressed',String(paused||reduced.matches));
+    pause.disabled=reduced.matches;
+  }
+  pause.addEventListener('click',function(){paused=!paused;sync()});
+  gallery.addEventListener('pointerdown',function(event){if(event.pointerType==='touch'){paused=true;sync()}},{passive:true});
+  gallery.addEventListener('wheel',function(){paused=true;sync()},{passive:true});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync()},{threshold:.01}).observe(gallery);
+  }else{visible=true}
+  reduced.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  sync();
+})();
+</script>
 </body>
 </html>
