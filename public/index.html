@@ -132,6 +132,10 @@ header{position:sticky;top:0;z-index:100;background:rgba(243,239,230,.9);backdro
 .treat-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
 .treat-head p{color:rgba(243,239,230,.72);max-width:420px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#treatments .cards{display:flex;flex-wrap:nowrap;gap:22px;overflow-x:auto;padding:4px 4px 16px;scroll-snap-type:x proximity}
+#treatments .cards>.card{flex:1 0 0;min-width:0;scroll-snap-align:start}
+@media(max-width:1000px){#treatments .cards>.card{flex:0 0 320px}}
+@media(max-width:600px){#treatments .cards>.card{flex:0 0 86%;box-sizing:border-box}#treatments .cards{gap:16px}}
 .card{background:rgba(243,239,230,.06);border:1px solid rgba(243,239,230,.14);border-radius:24px;padding:34px 30px;display:flex;flex-direction:column;transition:transform .3s ease,background .3s ease}
 .card:hover{transform:translateY(-6px);background:rgba(243,239,230,.1)}
 .card .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);font-weight:600;margin-bottom:14px}
