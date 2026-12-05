@@ -535,6 +535,90 @@ footer{padding:70px 0 36px;color:var(--sage);font-size:14px}
   </div>
 </section>
 
+<section class="section" id="graft-calculator" aria-labelledby="peak-graft-title">
+  <style>
+    #graft-calculator{scroll-margin-top:100px}
+    .peak-graft-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);align-items:center;gap:clamp(22px,5vw,64px);border-radius:28px;background:var(--forest-deep);color:var(--paper);padding:clamp(24px,5vw,64px)}
+    .peak-graft-card h2{color:var(--paper);font-size:clamp(30px,4vw,54px);margin:0 0 14px}
+    .peak-graft-card .eyebrow,.peak-graft-card h2 em{color:var(--sand-soft)}
+    .peak-graft-card p{max-width:50ch}
+    .peak-graft-card [role=status]{min-height:3em;margin:22px 0 10px;color:var(--sand-soft);font-weight:600;font-size:clamp(20px,3vw,28px)}
+    .peak-graft-note{font-size:14px;line-height:1.55}
+    .peak-graft-map svg{display:block;width:100%;height:auto;max-width:320px;margin:auto;overflow:visible}
+    .peak-graft-map [data-grafts]{cursor:pointer}
+    .peak-graft-map [data-grafts] path{fill:#f5efe5;stroke:#557365;stroke-width:2}
+    .peak-graft-map [data-grafts] text{fill:#152b21;font:600 17px var(--font-body),sans-serif;text-anchor:middle;pointer-events:none}
+    .peak-graft-map [data-grafts]:hover path,.peak-graft-map [data-grafts]:focus-visible path{stroke:#152b21;stroke-width:4}
+    .peak-graft-map [data-grafts]:focus-visible{outline:2px solid var(--sand-soft);outline-offset:3px}
+    .peak-graft-map [aria-pressed=true] path{fill:#ccb387;stroke:#152b21}
+    .peak-graft-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
+    .peak-graft-card .peak-graft-consult{background:var(--sand-soft);color:var(--forest-deep)}
+    .peak-graft-clear{background:none;border:0;color:var(--paper);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 8px}
+    @media(max-width:720px){.peak-graft-card{grid-template-columns:minmax(0,1fr);gap:16px}.peak-graft-copy{display:contents}.peak-graft-intro{order:0}.peak-graft-map{order:1}.peak-graft-result{order:2}.peak-graft-map svg{max-width:260px}}
+  </style>
+  <div class="container">
+    <div class="peak-graft-card">
+      <div class="peak-graft-copy">
+        <div class="peak-graft-intro">
+          <div class="eyebrow">Plan your consultation</div>
+          <h2 id="peak-graft-title">Hair transplant <em>graft calculator</em></h2>
+          <p id="peak-graft-instructions">Tap any of the seven numbered zones on the head. Select more than one to see how graft counts add up in a sample case.</p>
+        </div>
+        <div class="peak-graft-result">
+          <p role="status" aria-atomic="true" id="peak-graft-total">Select a zone to begin</p>
+          <p class="peak-graft-note">Example only. The map does not measure your scalp or predict your graft count. Your clinician will check your scalp and donor hair before recommending a plan.</p>
+          <div class="peak-graft-actions">
+            <a class="btn peak-graft-consult" href="#contact">Book a Free Consultation</a>
+            <button type="button" class="peak-graft-clear">Clear zones</button>
+          </div>
+        </div>
+      </div>
+      <div class="peak-graft-map" role="group" aria-label="Seven scalp zones, viewed from above" aria-describedby="peak-graft-instructions">
+        <svg viewBox="0 0 260 290" role="group" aria-label="Head map">
+          <path d="M58 105C32 94 32 143 55 151M202 105C228 94 228 143 205 151" fill="#e0d3c0" stroke="#f5efe5" stroke-width="2"/>
+          <path d="M130 14C80 14 49 56 49 127c0 84 33 146 81 146s81-62 81-146C211 56 180 14 130 14Z" fill="#e0d3c0" stroke="#f5efe5" stroke-width="2"/>
+          <g role="button" tabindex="0" aria-label="Zone 1" aria-pressed="false" data-zone="1" data-grafts="650"><path d="M80 65Q95 26 130 25Q165 26 180 65Q130 46 80 65Z"/><text x="130" y="46" dy=".32em">1</text></g>
+          <g role="button" tabindex="0" aria-label="Zone 2" aria-pressed="false" data-zone="2" data-grafts="300"><path d="M80 65Q63 72 59 103L60 135L91 113Z"/><text x="74" y="105" dy=".32em">2</text></g>
+          <g role="button" tabindex="0" aria-label="Zone 3" aria-pressed="false" data-zone="3" data-grafts="450"><path d="M180 65Q197 72 201 103L200 135L169 113Z"/><text x="186" y="105" dy=".32em">3</text></g>
+          <g role="button" tabindex="0" aria-label="Zone 4" aria-pressed="false" data-zone="4" data-grafts="900"><path d="M80 65Q130 46 180 65L169 113Q130 101 91 113Z"/><text x="130" y="85" dy=".32em">4</text></g>
+          <g role="button" tabindex="0" aria-label="Zone 5" aria-pressed="false" data-zone="5" data-grafts="550"><path d="M60 135L91 113Q110 107 130 107V167Q93 166 69 183Q62 164 60 135Z"/><text x="99" y="143" dy=".32em">5</text></g>
+          <g role="button" tabindex="0" aria-label="Zone 6" aria-pressed="false" data-zone="6" data-grafts="750"><path d="M200 135L169 113Q150 107 130 107V167Q167 166 191 183Q198 164 200 135Z"/><text x="161" y="143" dy=".32em">6</text></g>
+          <g role="button" tabindex="0" aria-label="Zone 7" aria-pressed="false" data-zone="7" data-grafts="1150"><path d="M69 183Q130 151 191 183Q171 256 130 262Q89 256 69 183Z"/><text x="130" y="211" dy=".32em">7</text></g>
+        </svg>
+      </div>
+      <noscript><p>The interactive map requires JavaScript. You can still book a consultation for a graft assessment.</p></noscript>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const section = document.getElementById('graft-calculator');
+      const zones = Array.from(section.querySelectorAll('[data-grafts]'));
+      const total = section.querySelector('#peak-graft-total');
+      const number = new Intl.NumberFormat('en-US');
+      // Fictional counts for one sample case; not clinical defaults.
+      const update = () => {
+        const selected = zones.filter(zone => zone.getAttribute('aria-pressed') === 'true');
+        const grafts = selected.reduce((sum, zone) => sum + Number(zone.dataset.grafts), 0);
+        total.textContent = selected.length ? 'Example total: ' + number.format(grafts) + ' grafts' : 'Select a zone to begin';
+      };
+      for (const zone of zones) {
+        const toggle = () => {
+          zone.setAttribute('aria-pressed', String(zone.getAttribute('aria-pressed') !== 'true'));
+          update();
+        };
+        zone.addEventListener('click', toggle);
+        zone.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (!event.repeat) toggle(); }
+        });
+      }
+      section.querySelector('.peak-graft-clear').addEventListener('click', () => {
+        for (const zone of zones) zone.setAttribute('aria-pressed', 'false');
+        update();
+      });
+    })();
+  </script>
+</section>
+
 <section class="section before-after-section" id="results" aria-labelledby="before-after">
   <div class="container">
     <div class="results-head">
